@@ -1,0 +1,37 @@
+grafana:
+  service:
+    type: ClusterIP
+
+  resources:
+    requests:
+      memory: 512Mi
+      cpu: 200m
+    limits:
+      memory: 1Gi
+      cpu: 500m
+
+  datasources:
+    datasources.yaml:
+      apiVersion: 1
+      datasources: [] 
+
+#  sidecar:
+#    datasources:
+#      searchNamespace: ALL
+defaultDashboardsEnabled: true
+
+prometheus:
+  prometheusSpec:
+    serviceMonitorSelectorNilUsesHelmValues: false
+    retention: 3d
+    enableAdminAPI: true
+    resources:
+      requests:
+        memory: 512Mi
+        cpu: 250m
+      limits:
+        memory: 1Gi
+        cpu: 500m
+
+alertmanager:
+  enabled: true

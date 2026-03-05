@@ -1,0 +1,16 @@
+provisionDataStore:
+  cassandra: false
+
+storage:
+  type: memory
+
+agent:
+  enabled: true
+
+collector:
+  service:
+    type: ClusterIP
+
+query:
+  service:
+    type: LoadBalancer

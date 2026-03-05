@@ -1,0 +1,310 @@
+{
+  "version": 4,
+  "terraform_version": "1.14.6",
+  "serial": 22,
+  "lineage": "1cba297b-f8bc-ad68-990a-6703245d4703",
+  "outputs": {
+    "grafana_url": {
+      "value": "deployed",
+      "type": "string"
+    },
+    "jaeger_query_url": {
+      "value": "deployed",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "helm_release",
+      "name": "jaeger",
+      "provider": "provider[\"registry.terraform.io/hashicorp/helm\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "atomic": false,
+            "chart": "jaeger",
+            "cleanup_on_fail": false,
+            "create_namespace": false,
+            "dependency_update": false,
+            "description": null,
+            "devel": null,
+            "disable_crd_hooks": false,
+            "disable_openapi_validation": false,
+            "disable_webhooks": false,
+            "force_update": false,
+            "id": "jaeger",
+            "keyring": null,
+            "lint": false,
+            "manifest": null,
+            "max_history": 0,
+            "metadata": [
+              {
+                "app_version": "2.15.1",
+                "chart": "jaeger",
+                "first_deployed": 1772659885,
+                "last_deployed": 1772659885,
+                "name": "jaeger",
+                "namespace": "observability",
+                "notes": "###################################################################\n### ⚠️  EXPERIMENTAL - NO STABILITY GUARANTEES                  ###\n###                                                             ###\n### This chart is under active development.                     ###\n### Breaking changes may occur in minor versions.               ###\n###                                                             ###\n### See README.md for configuration details.                    ###\n###################################################################\n\n🚀 Congratulations on successfully installing Jaeger v2.15.1 (Chart v4.5.0)!\n\nTo access the query UI:\n  export POD_NAME=$(kubectl get pods --namespace observability -l \"app.kubernetes.io/instance=jaeger,app.kubernetes.io/component=all-in-one\" -o jsonpath=\"{.items[0].metadata.name}\")\n  kubectl port-forward --namespace observability $POD_NAME 16686:16686 --address 0.0.0.0 \u0026\n  Visit http://127.0.0.1:16686/\n",
+                "revision": 1,
+                "values": "{\"agent\":{\"enabled\":true},\"collector\":{\"service\":{\"type\":\"ClusterIP\"}},\"provisionDataStore\":{\"cassandra\":false},\"query\":{\"service\":{\"type\":\"LoadBalancer\"}},\"storage\":{\"type\":\"memory\"}}",
+                "version": "4.5.0"
+              }
+            ],
+            "name": "jaeger",
+            "namespace": "observability",
+            "pass_credentials": false,
+            "postrender": [],
+            "recreate_pods": false,
+            "render_subchart_notes": true,
+            "replace": false,
+            "repository": "https://jaegertracing.github.io/helm-charts",
+            "repository_ca_file": null,
+            "repository_cert_file": null,
+            "repository_key_file": null,
+            "repository_password": null,
+            "repository_username": null,
+            "reset_values": false,
+            "reuse_values": false,
+            "set": [],
+            "set_list": [],
+            "set_sensitive": [],
+            "skip_crds": false,
+            "status": "deployed",
+            "timeout": 300,
+            "upgrade_install": null,
+            "values": [
+              "provisionDataStore:\n  cassandra: false\n\nstorage:\n  type: memory\n\nagent:\n  enabled: true\n\ncollector:\n  service:\n    type: ClusterIP\n\nquery:\n  service:\n    type: LoadBalancer"
+            ],
+            "verify": false,
+            "version": "4.5.0",
+            "wait": true,
+            "wait_for_jobs": false
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "repository_password"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "kubernetes_namespace.observability"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "helm_release",
+      "name": "kube_prometheus_stack",
+      "provider": "provider[\"registry.terraform.io/hashicorp/helm\"]",
+      "instances": [
+        {
+          "status": "tainted",
+          "schema_version": 1,
+          "attributes": {
+            "atomic": false,
+            "chart": "kube-prometheus-stack",
+            "cleanup_on_fail": false,
+            "create_namespace": false,
+            "dependency_update": false,
+            "description": null,
+            "devel": null,
+            "disable_crd_hooks": false,
+            "disable_openapi_validation": false,
+            "disable_webhooks": false,
+            "force_update": false,
+            "id": "kube-prom-stack",
+            "keyring": null,
+            "lint": false,
+            "manifest": null,
+            "max_history": 0,
+            "metadata": [
+              {
+                "app_version": "v0.89.0",
+                "chart": "kube-prometheus-stack",
+                "first_deployed": 1772694131,
+                "last_deployed": 1772694131,
+                "name": "kube-prom-stack",
+                "namespace": "observability",
+                "notes": "1. Get your 'admin' user password by running:\n\n   kubectl get secret --namespace observability kube-prom-stack-grafana -o jsonpath=\"{.data.admin-password}\" | base64 --decode ; echo\n\n\n2. The Grafana server can be accessed via port 80 on the following DNS name from within your cluster:\n\n   kube-prom-stack-grafana.observability.svc.cluster.local\n\n   Get the Grafana URL to visit by running these commands in the same shell:\n     export POD_NAME=$(kubectl get pods --namespace observability -l \"app.kubernetes.io/name=grafana,app.kubernetes.io/instance=kube-prom-stack\" -o jsonpath=\"{.items[0].metadata.name}\")\n     kubectl --namespace observability port-forward $POD_NAME 3000\n\n3. Login with the password from step 1 and the username: admin\n#################################################################################\n######   WARNING: Persistence is disabled!!! You will lose your data when   #####\n######            the Grafana pod is terminated.                            #####\n#################################################################################\n\nkube-prometheus-stack has been installed. Check its status by running:\n  kubectl --namespace observability get pods -l \"release=kube-prom-stack\"\n\nGet Grafana 'admin' user password by running:\n\n  kubectl --namespace observability get secrets kube-prom-stack-grafana -o jsonpath=\"{.data.admin-password}\" | base64 -d ; echo\n\nAccess Grafana local instance:\n\n  export POD_NAME=$(kubectl --namespace observability get pod -l \"app.kubernetes.io/name=grafana,app.kubernetes.io/instance=kube-prom-stack\" -oname)\n  kubectl --namespace observability port-forward $POD_NAME 3000\n\nGet your grafana admin user password by running:\n\n  kubectl get secret --namespace observability -l app.kubernetes.io/component=admin-secret -o jsonpath=\"{.items[0].data.admin-password}\" | base64 --decode ; echo\n\n\nVisit https://github.com/prometheus-operator/kube-prometheus for instructions on how to create \u0026 configure Alertmanager and Prometheus instances using the Operator.\n\nkube-state-metrics is a simple service that listens to the Kubernetes API server and generates metrics about the state of the objects.\nThe exposed metrics can be found here:\nhttps://github.com/kubernetes/kube-state-metrics/blob/master/docs/README.md#exposed-metrics\n\nThe metrics are exported on the HTTP endpoint /metrics on the listening port.\nIn your case, kube-prom-stack-kube-state-metrics.observability.svc.cluster.local:8080/metrics\n\nThey are served either as plaintext or protobuf depending on the Accept header.\nThey are designed to be consumed either by Prometheus itself or by a scraper that is compatible with scraping a Prometheus client endpoint.\n\n1. Get the application URL by running these commands:\n  export POD_NAME=$(kubectl get pods --namespace observability -l \"app.kubernetes.io/name=prometheus-node-exporter,app.kubernetes.io/instance=kube-prom-stack\" -o jsonpath=\"{.items[0].metadata.name}\")\n  echo \"Visit http://127.0.0.1:9100 to use your application\"\n  kubectl port-forward --namespace observability $POD_NAME 9100",
+                "revision": 1,
+                "values": "{\"alertmanager\":{\"enabled\":true},\"grafana\":{\"datasources\":{\"datasources.yaml\":{\"apiVersion\":1,\"datasources\":[]}},\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"1Gi\"},\"requests\":{\"cpu\":\"200m\",\"memory\":\"512Mi\"}},\"service\":{\"type\":\"ClusterIP\"},\"sidecar\":{\"datasources\":{\"searchNamespace\":\"ALL\"}}},\"prometheus\":{\"prometheusSpec\":{\"enableAdminAPI\":true,\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"1Gi\"},\"requests\":{\"cpu\":\"250m\",\"memory\":\"512Mi\"}},\"retention\":\"3d\",\"serviceMonitorSelectorNilUsesHelmValues\":false}}}",
+                "version": "82.8.0"
+              }
+            ],
+            "name": "kube-prom-stack",
+            "namespace": "observability",
+            "pass_credentials": false,
+            "postrender": [],
+            "recreate_pods": false,
+            "render_subchart_notes": true,
+            "replace": false,
+            "repository": "https://prometheus-community.github.io/helm-charts",
+            "repository_ca_file": null,
+            "repository_cert_file": null,
+            "repository_key_file": null,
+            "repository_password": null,
+            "repository_username": null,
+            "reset_values": false,
+            "reuse_values": false,
+            "set": [],
+            "set_list": [],
+            "set_sensitive": [],
+            "skip_crds": false,
+            "status": "failed",
+            "timeout": 600,
+            "upgrade_install": null,
+            "values": [
+              "grafana:\n  service:\n    type: ClusterIP\n\n  resources:\n    requests:\n      memory: 512Mi\n      cpu: 200m\n    limits:\n      memory: 1Gi\n      cpu: 500m\n  datasources:\n    datasources.yaml:\n      apiVersion: 1\n      datasources: [] \n\n  sidecar:\n    datasources:\n      searchNamespace: ALL\n\nprometheus:\n  prometheusSpec:\n    serviceMonitorSelectorNilUsesHelmValues: false\n    retention: 3d\n    enableAdminAPI: true\n    resources:\n      requests:\n        memory: 512Mi\n        cpu: 250m\n      limits:\n        memory: 1Gi\n        cpu: 500m\n\nalertmanager:\n  enabled: true"
+            ],
+            "verify": false,
+            "version": "82.8.0",
+            "wait": true,
+            "wait_for_jobs": false
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "repository_password"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "kubernetes_namespace.observability"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "helm_release",
+      "name": "loki",
+      "provider": "provider[\"registry.terraform.io/hashicorp/helm\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "atomic": false,
+            "chart": "loki-stack",
+            "cleanup_on_fail": false,
+            "create_namespace": false,
+            "dependency_update": false,
+            "description": null,
+            "devel": null,
+            "disable_crd_hooks": false,
+            "disable_openapi_validation": false,
+            "disable_webhooks": false,
+            "force_update": false,
+            "id": "loki",
+            "keyring": null,
+            "lint": false,
+            "manifest": null,
+            "max_history": 0,
+            "metadata": [
+              {
+                "app_version": "v2.9.3",
+                "chart": "loki-stack",
+                "first_deployed": 1772659887,
+                "last_deployed": 1772659887,
+                "name": "loki",
+                "namespace": "observability",
+                "notes": "The Loki stack has been deployed to your cluster. Loki can now be added as a datasource in Grafana.\n\nSee http://docs.grafana.org/features/datasources/loki/ for more detail.\n\n***********************************************************************\n Welcome to Grafana Promtail\n Chart version: 6.17.0\n Promtail version: 3.5.1\n***********************************************************************\n\nVerify the application is working by running these commands:\n* kubectl --namespace observability port-forward daemonset/loki-promtail 3101\n* curl http://127.0.0.1:3101/metrics\n\nVerify the application is working by running these commands:\n  kubectl --namespace observability port-forward service/loki 3100\n  curl http://127.0.0.1:3100/api/prom/label\n",
+                "revision": 1,
+                "values": "{\"grafana\":{\"enabled\":false},\"loki\":{\"datasource\":{\"enabled\":false},\"persistence\":{\"enabled\":true,\"size\":\"10Gi\"},\"serviceMonitor\":{\"enabled\":true}},\"promtail\":{\"enabled\":true}}",
+                "version": "2.10.3"
+              }
+            ],
+            "name": "loki",
+            "namespace": "observability",
+            "pass_credentials": false,
+            "postrender": [],
+            "recreate_pods": false,
+            "render_subchart_notes": true,
+            "replace": false,
+            "repository": "https://grafana.github.io/helm-charts",
+            "repository_ca_file": null,
+            "repository_cert_file": null,
+            "repository_key_file": null,
+            "repository_password": null,
+            "repository_username": null,
+            "reset_values": false,
+            "reuse_values": false,
+            "set": [],
+            "set_list": [],
+            "set_sensitive": [],
+            "skip_crds": false,
+            "status": "deployed",
+            "timeout": 300,
+            "upgrade_install": null,
+            "values": [
+              "loki:\n  persistence:\n    enabled: true\n    size: 10Gi\n\n  serviceMonitor:\n    enabled: true\n\n  datasource:\n    enabled: false  \n\npromtail:\n  enabled: true\n\ngrafana:\n  enabled: false "
+            ],
+            "verify": false,
+            "version": "2.10.3",
+            "wait": true,
+            "wait_for_jobs": false
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "repository_password"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "kubernetes_namespace.observability"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "kubernetes_namespace",
+      "name": "observability",
+      "provider": "provider[\"registry.terraform.io/hashicorp/kubernetes\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "observability",
+            "metadata": [
+              {
+                "annotations": {},
+                "generate_name": "",
+                "generation": 0,
+                "labels": {},
+                "name": "observability",
+                "resource_version": "420963",
+                "uid": "98b8e4c8-15c4-4ae5-8c4a-d107084def1e"
+              }
+            ],
+            "timeouts": null,
+            "wait_for_default_service_account": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 1,
+          "identity": {
+            "api_version": "v1",
+            "kind": "Namespace",
+            "name": "observability"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiZGVsZXRlIjozMDAwMDAwMDAwMDB9LCJzY2hlbWFfdmVyc2lvbiI6IjAifQ=="
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}

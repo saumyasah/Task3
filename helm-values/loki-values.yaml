@@ -1,0 +1,53 @@
+grafana:
+  service:
+    type: ClusterIP
+
+  resources:
+    requests:
+      memory: 512Mi
+      cpu: 200m
+    limits:
+      memory: 1Gi
+      cpu: 500m
+
+  # Prevent auto-provisioning of default Prometheus datasource (good you have this)
+  datasources:
+    datasources.yaml:
+      apiVersion: 1
+      datasources: []
+
+  defaultDashboardsEnabled: true
+
+  # Automatically add Loki and Jaeger datasources to this Grafana
+  additionalDataSources:
+    - name: Loki
+      type: loki
+      access: proxy
+      url: http://loki:3100
+      jsonData:
+        maxLines: 1000
+      version: 1
+      editable: true
+
+    - name: Jaeger
+      type: jaeger
+      access: proxy
+      url: http://jaeger:16686
+      editable: true
+
+# Rest of your prometheus/alertmanager config...
+prometheus:
+  prometheusSpec:
+    serviceMonitorSelectorNilUsesHelmValues: false
+    retention: 3d
+    enableAdminAPI: true
+    resources:
+      requests:
+        memory: 512Mi
+        cpu: 250m
+      limits:
+        memory: 1Gi
+        cpu: 500m
+
+alertmanager:
+  enabled: true
